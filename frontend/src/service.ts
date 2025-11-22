@@ -14,6 +14,32 @@ export const fetchTasks = async () => {
   }
 };
 
+export const fetchCompletedTasks = async () => {
+  try {
+    // backend: GET /tasks?completed=true
+    const response = await axios.get("/tasks", {
+      params: { completed: true },
+    });
+    return response.data;
+  } catch (error) {
+    console.log("Error service/fetchCompletedTasks: ", error);
+    throw error;
+  }
+};
+
+// (optional) if you ever want only pending tasks
+export const fetchIncompleteTasks = async () => {
+  try {
+    const response = await axios.get("/tasks", {
+      params: { completed: false },
+    });
+    return response.data;
+  } catch (error) {
+    console.log("Error service/fetchIncompleteTasks: ", error);
+    throw error;
+  }
+};
+
 export const createTask = async (payload: {
   body: string;
   priority: number;

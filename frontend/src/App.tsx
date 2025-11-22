@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Create from "./pages/Create";
 import Tasks from "./pages/Tasks";
 import Wellcome from "./pages/Wellcome";
+import Done from "./pages/Done"; 
 
 function App() {
   return (
@@ -35,6 +36,7 @@ const Content = () => {
         <Route path="/" element={<Wellcome />} />
         <Route path="/create" element={<Create />} />
         <Route path="/tasks" element={<Tasks />} />
+        <Route path="/done" element={<Done />} /> 
       </Routes>
     </div>
   );

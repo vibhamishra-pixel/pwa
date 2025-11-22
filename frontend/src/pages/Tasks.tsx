@@ -41,9 +41,13 @@ function Tasks() {
         <button className="p-2 px-3 bg-gray-800 flex rounded-full text-white">
           In Progress
         </button>
-        <button className="p-2 px-3 bg-gray-800 flex rounded-full text-white">
-          Done
-        </button>
+        <button>
+        <Link
+  to="/done"
+  className="p-2 px-3 bg-gray-800 flex rounded-full text-white"
+>
+  Done
+</Link></button>
 
         <Link
           to="/create"
