@@ -14,9 +14,20 @@ app.use(cors());
 app.use(bodyParser.json());
 
 app.get("/tasks", async (req: Request, res: Response) => {
-  const tasks = await prisma.task.findMany();
+  const { completed } = req.query;
+
+  const where: any = {};
+
+  // if completed is provided as query param, e.g. /tasks?completed=true
+  if (completed !== undefined) {
+    if (completed === "true") where.completed = true;
+    else if (completed === "false") where.completed = false;
+  }
+
+  const tasks = await prisma.task.findMany({ where });
   res.json(tasks);
 });
+
 
 app.post("/task/create", async (req: Request, res: Response) => {
   const body = req.body.body;
